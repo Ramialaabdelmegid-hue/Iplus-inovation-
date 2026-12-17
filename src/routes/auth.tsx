@@ -4,6 +4,7 @@ import { LockKeyhole, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
+import { LoginHelp } from "@/components/LoginHelp";
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
     { title: "Administration privée — Arha Market" },
@@ -38,7 +39,7 @@ function AuthPage() {
         <label className="block text-sm font-semibold">Mot de passe<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} className="mt-2 h-12 w-full rounded-md border border-input bg-card px-3 font-normal" /></label>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={loading} className="h-12 w-full">{loading ? "Connexion…" : "Se connecter"}</Button>
-      </form><Button asChild variant="link" className="mt-6 px-0"><Link to="/"><ArrowLeft />Retour au catalogue</Link></Button>
+      </form><LoginHelp /><Button asChild variant="link" className="mt-6 px-0"><Link to="/"><ArrowLeft />Retour au catalogue</Link></Button>
     </div>
   </main>;
 }

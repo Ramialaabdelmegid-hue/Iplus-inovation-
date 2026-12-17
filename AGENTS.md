@@ -13,3 +13,4 @@
 - Enforce exclusive administration through protected `public.user_roles` and database RLS, not client-side identity constants; public registration is disabled.
 - Public catalogue reads use publishable-key REST query options so SSR and client navigation share the same public-only data shape.
 - Use the supplied logo through its asset pointer and a resized local favicon; shared branding belongs in BrandLogo.
+- Keep login troubleshooting inference server-side through the AI Gateway SDK; its signed-out interface must never read account data or alter authentication.
