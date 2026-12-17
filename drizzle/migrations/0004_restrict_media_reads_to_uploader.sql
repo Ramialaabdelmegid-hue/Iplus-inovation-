@@ -1,0 +1,2 @@
+DROP POLICY "boutique medias readable by everyone" ON storage.objects;
+CREATE POLICY "Arha owner reads own media" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'boutique-medias' AND owner_id = (SELECT auth.uid()::text) AND public.is_arha_owner());
