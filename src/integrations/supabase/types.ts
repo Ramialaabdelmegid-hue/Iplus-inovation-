@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           size: string | null
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -82,6 +83,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -142,6 +144,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           category?: string | null
@@ -194,6 +197,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -220,6 +224,7 @@ export type Database = {
           shop_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -266,6 +271,7 @@ export type Database = {
           updated_at: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -308,6 +314,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -325,7 +332,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_arha_owner: { Args: never; Returns: boolean }
+      is_arha_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       order_is_open: { Args: { _order_id: string }; Returns: boolean }
       owns_shop: { Args: { _shop_id: string }; Returns: boolean }
     }
