@@ -1,3 +1,4 @@
+import { canOrderProduct } from "@/lib/categories";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -354,7 +355,7 @@ function ShopPage() {
           ) : (
             <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {products.map((product) => {
-                const soldOut = !product.is_available || product.stock <= 0;
+                const soldOut = !canOrderProduct(product);
                 return (
                   <article
                     key={product.id}
@@ -388,7 +389,7 @@ function ShopPage() {
                           Voir la vidéo du produit
                         </a>
                       )}
-                      <p className="mt-2 font-display text-base font-bold text-primary">
+                      <p className="mt-2 font-display text-base font-bold text-product-blue">
                         {fcfa(product.price)}
                       </p>
                       <button
@@ -409,7 +410,7 @@ function ShopPage() {
                               : `${product.name} ajouté au panier`,
                           );
                         }}
-                        className="mt-3 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
+                        className="mt-3 rounded-md bg-product-blue px-3 py-2 text-sm font-semibold text-product-blue-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
                       >
                         {soldOut ? "Indisponible" : "Ajouter au panier"}
                       </button>

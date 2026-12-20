@@ -22,6 +22,8 @@ import { ImageUploadField } from "@/components/ImageUploadField";
 import { MultiImageUploadField } from "@/components/MultiImageUploadField";
 import { VideoUploadField } from "@/components/VideoUploadField";
 import { BatchProductForm } from "@/components/BatchProductForm";
+import { ProductCategorySelect } from "@/components/ProductCategorySelect";
+import { isProductCategory } from "@/lib/categories";
 
 
 export const Route = createFileRoute("/_authenticated/tableau-de-bord")({
@@ -31,7 +33,7 @@ export const Route = createFileRoute("/_authenticated/tableau-de-bord")({
       {
         name: "description",
         content:
-          "Gérez votre boutique Arha Market : informations, produits, stock et suivi des commandes reçues.",
+          "Gérez votre boutique Arha Market : informations, produits et suivi des commandes reçues.",
       },
       { property: "og:title", content: "Tableau de bord commerçant — Arha Market" },
       {
@@ -453,7 +455,6 @@ const splitList = (v: string) => [...new Set(v.split(",").map((x) => x.trim()).f
 const emptyProduct = {
   name: "",
   price: 0,
-  stock: 0,
   brand: "",
   category: "",
   description: "",
@@ -488,7 +489,6 @@ function ProductsPanel({ shopId }: { shopId: string }) {
     setForm({
       name: product.name,
       price: product.price,
-      stock: product.stock,
       brand: product.brand ?? "",
       category: product.category ?? "",
       description: product.description ?? "",
@@ -511,12 +511,12 @@ function ProductsPanel({ shopId }: { shopId: string }) {
       toast.error("Nom du produit obligatoire");
       return;
     }
+    if (!isProductCategory(form.category)) { toast.error("Choisis une catégorie"); return; }
     setSaving(true);
     try {
       const payload = {
         name: form.name.trim(),
         price: Number(form.price) || 0,
-        stock: Number(form.stock) || 0,
         brand: form.brand.trim() || null,
         category: form.category.trim() || null,
         description: form.description.trim() || null,
@@ -603,12 +603,7 @@ function ProductsPanel({ shopId }: { shopId: string }) {
             value={form.brand}
             onChange={(e) => setForm({ ...form, brand: e.target.value })}
           />
-          <input
-            className={inputClass}
-            placeholder="Catégorie (ex: Vêtements)"
-            value={form.category}
-            onChange={(e) => setForm({ ...form, category: e.target.value })}
-          />
+          <ProductCategorySelect value={form.category} onChange={(category) => setForm({ ...form, category })} />
           <input
             className={inputClass}
             type="number"
@@ -616,14 +611,6 @@ function ProductsPanel({ shopId }: { shopId: string }) {
             placeholder="Prix FCFA"
             value={form.price}
             onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-          />
-          <input
-            className={inputClass}
-            type="number"
-            min={0}
-            placeholder="Stock"
-            value={form.stock}
-            onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })}
           />
           <input
             className={inputClass}

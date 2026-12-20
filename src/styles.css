@@ -34,6 +34,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-product-blue: var(--product-blue);
+  --color-product-blue-foreground: var(--product-blue-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -155,6 +157,8 @@
   --color-brand-gold: var(--brand-gold);
 }
 :root, .dark {
+  --product-blue: oklch(0.424 0.199 265.638);
+  --product-blue-foreground: oklch(1 0 0);
   --brand-dark: oklch(0.15 0 0);
   --brand-light: oklch(0.98 0 0);
   --brand-gold: oklch(0.8 0.135 85);

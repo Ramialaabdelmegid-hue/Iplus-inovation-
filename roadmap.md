@@ -1,8 +1,5 @@
-# Arha Market
-- [x] Add and verify consent-based AI login troubleshooting on the private sign-in page.
-- [x] Hide displayed stock quantities and remove automatic product-name numbering.
-- [ ] Apply supplied logo and rename public pages and messages.
-- [ ] Replace marketplace home with the owner's catalogue and simplify navigation.
-- [ ] Disable registration and restrict administration and writes to the verified owner.
-- [ ] Preserve existing products/orders; hide unrelated stores without deleting their data.
-- [ ] Verify catalogue, cart, private access and responsive layout.
+# Réglages Arha Market
+- [ ] Classer les articles et proposer les quatre catégories illustrées avec retour et adresse partageable.
+- [ ] Retirer les champs de stock des ajouts et modifications, sans bloquer ni décompter les commandes.
+- [ ] Appliquer le bleu profond aux prix et boutons des articles, sans changer le logo.
+- [ ] Vérifier les règles de commande, les formulaires et le catalogue sur téléphone et ordinateur.

@@ -36,6 +36,13 @@
       "when": 1797492312124,
       "tag": "0004_restrict_media_reads_to_uploader",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797801963143,
+      "tag": "0005_orders_without_stock_limits",
+      "breakpoints": true
     }
   ]
 }

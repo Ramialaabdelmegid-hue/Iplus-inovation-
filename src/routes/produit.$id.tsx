@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { fcfa } from "@/lib/format";
 import { storeQueryOptions, STORE_NAME } from "@/lib/store";
+import { canOrderProduct, isProductCategory } from "@/lib/categories";
 
 export const Route = createFileRoute("/produit/$id")({
   loader: async ({ context, params }) => {
@@ -76,7 +77,7 @@ function ProductPage() {
   if (!p) return <ProductNotFound />;
   const sizes = p.sizes ?? [];
   const colors = p.colors ?? [];
-  const out = !p.is_available || p.stock <= 0;
+  const out = !canOrderProduct(p);
 
   function add() {
     if (!shop || !p) return;
@@ -103,7 +104,7 @@ function ProductPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-5xl px-4 py-8 pb-24">
-        <Link to="/" hash="catalogue" className="inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" />Catalogue</Link>
+        <Link to="/" search={p.category && isProductCategory(p.category) ? { category: p.category } : {}} hash="catalogue" className="inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" />Catalogue</Link>
         <div className="mt-4 grid gap-8 md:grid-cols-2">
           <div className="space-y-4">
             <div className="overflow-hidden rounded-lg border border-border"><ProductGallery images={p.images} name={p.name} /></div>
@@ -113,12 +114,12 @@ function ProductPage() {
             {p.category && <p className="text-xs font-semibold uppercase text-primary">{p.category}</p>}
             {p.brand && <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{p.brand}</p>}
             <h1 className="mt-2 font-display text-3xl font-extrabold">{p.name}</h1>
-            <p className="mt-3 text-2xl font-bold text-primary">{fcfa(p.price)}</p>
+            <p className="mt-3 text-2xl font-bold text-product-blue">{fcfa(p.price)}</p>
              {out && <p className="mt-2 text-sm font-semibold text-destructive">Épuisé</p>}
             {sizes.length > 0 && <Choice label="Taille" options={sizes} value={size} onChange={setSize} />}
             {colors.length > 0 && <Choice label="Couleur" options={colors} value={color} onChange={setColor} />}
             <div className="mt-8 flex gap-2">
-              <Button className="h-12 flex-1" disabled={out || !shop} onClick={add}><ShoppingBag />{out ? "Épuisé" : "Ajouter au panier"}</Button>
+              <Button className="h-12 flex-1 bg-product-blue text-product-blue-foreground hover:bg-product-blue/90" disabled={out || !shop} onClick={add}><ShoppingBag />{out ? "Épuisé" : "Ajouter au panier"}</Button>
               <Button variant="outline" className="h-12" onClick={share} aria-label="Partager"><Share2 /></Button>
             </div>
             {p.description && <p className="mt-8 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{p.description}</p>}

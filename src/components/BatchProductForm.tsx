@@ -3,6 +3,8 @@ import { ImagePlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadImage } from "@/lib/upload";
+import { isProductCategory } from "@/lib/categories";
+import { ProductCategorySelect } from "@/components/ProductCategorySelect";
 
 const inputClass =
   "h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-primary";
@@ -12,7 +14,6 @@ export function BatchProductForm({ shopId, onDone }: { shopId: string; onDone: (
   const [files, setFiles] = useState<File[]>([]);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
-  const [stock, setStock] = useState("1");
   const [category, setCategory] = useState("");
   const [brand, setBrand] = useState("");
   const [description, setDescription] = useState("");
@@ -21,6 +22,7 @@ export function BatchProductForm({ shopId, onDone }: { shopId: string; onDone: (
   async function createAll() {
     const priceNum = Number(price);
     if (!name.trim()) { toast.error("Nom de base obligatoire"); return; }
+    if (!isProductCategory(category)) { toast.error("Choisis une catégorie"); return; }
     if (!priceNum || priceNum <= 0) { toast.error("Indique ton prix en FCFA"); return; }
     if (files.length === 0) { toast.error("Choisis au moins une photo"); return; }
     setProgress(0);
@@ -43,7 +45,6 @@ export function BatchProductForm({ shopId, onDone }: { shopId: string; onDone: (
         shop_id: shopId,
         name: name.trim(),
         price: priceNum,
-        stock: Number(stock) || 0,
         category: category.trim() || null,
         brand: brand.trim() || null,
         description: description.trim() || null,
@@ -71,10 +72,9 @@ export function BatchProductForm({ shopId, onDone }: { shopId: string; onDone: (
     <div className="mt-4 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <input className={inputClass} placeholder="Nom de base * (ex: Robe Wax)" value={name} onChange={(e) => setName(e.target.value)} />
-        <input className={inputClass} placeholder="Catégorie" value={category} onChange={(e) => setCategory(e.target.value)} />
+        <ProductCategorySelect value={category} onChange={setCategory} />
         <input className={inputClass} placeholder="Marque (ex: Nike)" value={brand} onChange={(e) => setBrand(e.target.value)} />
         <input className={inputClass} type="number" min={0} placeholder="Ton prix FCFA *" value={price} onChange={(e) => setPrice(e.target.value)} />
-        <input className={inputClass} type="number" min={0} placeholder="Stock par article" value={stock} onChange={(e) => setStock(e.target.value)} />
       </div>
       <textarea
         rows={2}
@@ -107,6 +107,7 @@ export function BatchProductForm({ shopId, onDone }: { shopId: string; onDone: (
         </button>
       </div>
       <p className="text-xs text-muted-foreground">Chaque photo devient un produit avec ton prix et tes infos.</p>
+      <p className="text-xs text-muted-foreground">Pas de quantité à renseigner : confirme la disponibilité avec le client sur WhatsApp.</p>
       <input
         ref={inputRef}
         type="file"
