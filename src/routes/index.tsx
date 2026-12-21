@@ -75,7 +75,7 @@ function Home() {
                       {image ? <img src={image} alt={category} width={480} height={480} loading="lazy" className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105" /> : <Icon aria-hidden="true" className="h-20 w-20 text-product-blue" strokeWidth={1} />}
                     </div>
                     <div className="flex items-center justify-between gap-2 p-4">
-                      <div><h3 className="font-display text-base font-bold">{category}</h3><p className="mt-1 text-xs text-muted-foreground">{articles.length ? `${articles.length} articles` : "À découvrir bientôt"}</p></div>
+                      <div><h3 className="font-display text-base font-bold">{category}</h3>{articles.length === 0 && <p className="mt-1 text-xs text-muted-foreground">À découvrir bientôt</p>}</div>
                       <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0 text-product-blue" />
                     </div>
                   </Link>
